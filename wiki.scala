@@ -205,13 +205,22 @@ final class MediaWiki(lang: String = "en", cacheFile: Option[os.Path] = None) ex
 
     load()
 
-    def links(title: String) =
-        cached(linksCache, title)(fetchPages(List(title), "links", "pl").flatMap(pageResult(title)))
+    // A blank title is a mistake in the script, so it's reported without asking Wikipedia.
+    private def checkTitles(titles: List[String]): Either[String, Unit] =
+        if titles.exists(_.isBlank) then Left("Page title is empty") else Right(())
 
-    def backlinks(title: String) =
+    def links(title: String) = checkTitles(List(title)).flatMap { _ =>
+        cached(linksCache, title)(fetchPages(List(title), "links", "pl").flatMap(pageResult(title)))
+    }
+
+    def backlinks(title: String) = checkTitles(List(title)).flatMap { _ =>
         cached(backlinksCache, title)(fetchPages(List(title), "linkshere", "lh").flatMap(pageResult(title)))
+    }
 
     def resolve(titles: List[String]): Either[String, Map[String, Resolved]] =
+        checkTitles(titles).flatMap(_ => resolveTitles(titles))
+
+    private def resolveTitles(titles: List[String]): Either[String, Map[String, Resolved]] =
         val params = Map(
             "action" -> "query", "format" -> "json", "formatversion" -> "2", "redirects" -> "1",
             "titles" -> titles.mkString("|"), "prop" -> "redirects",
