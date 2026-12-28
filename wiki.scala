@@ -331,7 +331,7 @@ final class MediaWiki(lang: String = "en", cacheFile: Option[os.Path] = None) ex
         val pages = mutable.LinkedHashMap.empty[String, Option[Vector[String]]]
         for
             r    <- responses
-            page <- r("query").obj.get("pages").map(_.arr).getOrElse(Nil)
+            page <- r.obj.get("query").flatMap(_.obj.get("pages")).map(_.arr).getOrElse(Nil)
         do
             val title = page("title").str
             if page.obj.contains("missing") || page.obj.contains("invalid") then pages(title) = None
@@ -345,7 +345,7 @@ final class MediaWiki(lang: String = "en", cacheFile: Option[os.Path] = None) ex
         (for
             r     <- responses
             key   <- List("normalized", "redirects")
-            entry <- r("query").obj.get(key).map(_.arr).getOrElse(Nil)
+            entry <- r.obj.get("query").flatMap(_.obj.get(key)).map(_.arr).getOrElse(Nil)
         yield entry("from").str -> entry("to").str).toMap
 
     // A title can be normalized and then redirected, so follow up to a few steps.
