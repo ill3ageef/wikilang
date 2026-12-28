@@ -1,6 +1,7 @@
 {
   "name": "wikilang",
   "version": "0.0.1",
+  "license": "MIT",
   "publisher": "local",
   "engines": {
     "vscode": "^1.0.0"

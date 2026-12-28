@@ -18,6 +18,22 @@ scala-cli run .                  # start the REPL
 
 Answers from Wikipedia are cached in `~/.cache/wikilang/en.json`, so a second run with the same pages is fast.
 
+## Examples
+
+The [examples/](examples/) folder has scripts to try:
+
+| Script | What it does |
+| --- | --- |
+| [basics.wl](examples/basics.wl) | A tour of the language itself, with no Wikipedia needed |
+| [six_degrees.wl](examples/six_degrees.wl) | How many clicks it takes to get from Pizza to the Moon, and other pairs |
+| [link_back.wl](examples/link_back.wl) | The pages that Honey bee links to and that link back to it |
+| [shared_links.wl](examples/shared_links.wl) | The pages that both Espresso and Cappuccino link to |
+| [bahrain_to_scala.wl](examples/bahrain_to_scala.wl) | The chain of links from Bahrain to the Scala programming language |
+
+```
+scala-cli run . -- examples/six_degrees.wl
+```
+
 ## The language
 
 ```
@@ -58,3 +74,7 @@ print join(firstN(pages, 3), ", ");
 ## Editor support
 
 [vscode-wikilang/](vscode-wikilang/) is a VS Code extension that adds syntax highlighting and `Cmd+/` comment toggling for `.wl` files. See its [README](vscode-wikilang/README.md) for how to install it.
+
+## License
+
+[MIT](LICENSE)
