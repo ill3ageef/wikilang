@@ -4,7 +4,7 @@ Syntax highlighting and `Cmd+/` comment toggling for `.wl` files.
 
 ## Install
 
-**From a release:** download `wikilang-*.vsix` from the GitHub Releases page, then run:
+**From a release:** download `wikilang-*.vsix` from the [GitHub Releases page](https://github.com/ill3ageef/wikilang/releases), then run:
 
     code --install-extension wikilang-0.0.1.vsix
 

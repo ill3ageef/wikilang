@@ -2,7 +2,16 @@
   "name": "wikilang",
   "version": "0.0.1",
   "license": "MIT",
-  "publisher": "local",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ill3ageef/wikilang",
+    "directory": "vscode-wikilang"
+  },
+  "homepage": "https://github.com/ill3ageef/wikilang#editor-support",
+  "bugs": {
+    "url": "https://github.com/ill3ageef/wikilang/issues"
+  },
+  "publisher": "ill3ageef",
   "engines": {
     "vscode": "^1.0.0"
   },
@@ -25,5 +34,12 @@
     ]
   },
   "displayName": "WikiLang",
-  "description": "Syntax highlighting for WikiLang (.wl)"
+  "description": "Syntax highlighting for WikiLang (.wl)",
+  "files": [
+    "package.json",
+    "language-configuration.json",
+    "wikilang.tmLanguage.json",
+    "README.md",
+    "LICENSE"
+  ]
 }
