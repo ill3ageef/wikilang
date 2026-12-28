@@ -1,0 +1,14 @@
+{
+  "scopeName": "source.wikilang",
+  "patterns": [
+    { "name": "comment.line.double-slash", "match": "//.*$" },
+    { "name": "string.quoted.double", "begin": "\"", "end": "\"" },
+    { "name": "constant.numeric", "match": "\\b\\d+(\\.\\d+)?\\b" },
+    { "name": "constant.language", "match": "\\b(true|false|nil)\\b" },
+    { "name": "keyword.control", "match": "\\b(if|else|for|while|return|and|or)\\b" },
+    { "name": "storage.type", "match": "\\b(var|fun|class)\\b" },
+    { "name": "keyword.other", "match": "\\b(print|this|super)\\b" },
+    { "name": "support.function", "match": "\\b(clock|len|get|join|concat|list|append|links|backlinks|path)\\b" },
+    { "name": "entity.name.function", "match": "\\b[A-Za-z_]\\w*(?=\\s*\\()" }
+  ]
+}

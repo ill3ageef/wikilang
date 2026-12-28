@@ -1,0 +1,28 @@
+{
+  "name": "wikilang",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.0.0"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "wikilang",
+        "extensions": [
+          ".wl"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "wikilang",
+        "scopeName": "source.wikilang",
+        "path": "./wikilang.tmLanguage.json"
+      }
+    ]
+  },
+  "displayName": "WikiLang",
+  "description": "Syntax highlighting for WikiLang (.wl)"
+}
