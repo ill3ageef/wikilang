@@ -180,7 +180,7 @@ object FakeWiki:
 final class MediaWiki(lang: String = "en", cacheFile: Option[os.Path] = None) extends WikiSource:
     private val client    = HttpClient.newHttpClient()
     private val api       = s"https://$lang.wikipedia.org/w/api.php"
-    private val userAgent = "WikiLang/0.1 (hobby project)"
+    private val userAgent = "WikiLang/0.1 (hobby project) https://github.com/ill3ageef/wikilang"
 
     private val TitlesPerRequest = 50    // the API's limit for normal (non-bot) users
     private val BacklinksCap     = 500   // backlinks per page during a path search: one request
